@@ -1,11 +1,14 @@
 #####################################################################
 #                            Build Stage                            #
 #####################################################################
-FROM hugomods/hugo:exts as builder
+# Official Hugo image (extended, includes git for --enableGitInfo). Pinned:
+# hugo 0.168 broke the old PaperMod theme, so Hugo and the theme are now
+# bumped deliberately (Renovate PRs) instead of floating on :exts/latest.
+FROM ghcr.io/gohugoio/hugo:v0.172.2@sha256:aa7978ae2fee64f9280de889c9a74ad79681e048c0ffdd0f55980375b4588275 AS builder
 
-# Build site
-WORKDIR /src
-COPY . .
+# The image runs as user hugo; /project is its writable, git-safe workdir.
+WORKDIR /project
+COPY --chown=hugo:hugo . .
 
 # Build Hugo site
 RUN hugo --minify --enableGitInfo
@@ -15,7 +18,7 @@ RUN hugo --minify --enableGitInfo
 #####################################################################
 #                            Final Stage                            #
 #####################################################################
-FROM nginx:alpine
+FROM nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
 
 # Add extra functionality
 RUN apk add --no-cache curl ca-certificates
@@ -24,7 +27,7 @@ RUN apk add --no-cache curl ca-certificates
 # No need to copy a config file here
 
 # Copy built site from builder stage
-COPY --from=builder /src/public /usr/share/nginx/html
+COPY --from=builder /project/public /usr/share/nginx/html
 
 # Default command
 EXPOSE 80
