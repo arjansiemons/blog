@@ -1,6 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "customManagers:githubActionsVersions"
+  ],
+  "packageRules": [
+    {
+      "description": "Pin Dockerfile base images to a digest so rebuilds are reproducible and digest bumps arrive as PRs",
+      "matchManagers": ["dockerfile"],
+      "pinDigests": true
+    },
+    {
+      "description": "Bump Hugo in the Dockerfile and the workflow together",
+      "matchPackageNames": ["gohugoio/hugo", "ghcr.io/gohugoio/hugo"],
+      "groupName": "hugo"
+    },
+    {
+      "description": "Automerge non-major updates once they are 3 days old and the build check passes",
+      "matchUpdateTypes": ["patch", "minor", "digest", "pin", "pinDigest"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    }
   ]
 }
