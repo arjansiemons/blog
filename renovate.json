@@ -20,6 +20,11 @@
       "matchUpdateTypes": ["patch", "minor", "digest", "pin", "pinDigest"],
       "minimumReleaseAge": "3 days",
       "automerge": true
+    },
+    {
+      "description": "Registries give no release date for digests, so the 3-day wait would keep these pending forever; the build check still applies",
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "minimumReleaseAge": null
     }
   ]
 }
