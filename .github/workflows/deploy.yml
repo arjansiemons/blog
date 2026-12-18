@@ -14,7 +14,7 @@ permissions:
 env:
   # Keep in sync with the builder image in Dockerfile (Renovate bumps both as one "hugo" group).
   # renovate: datasource=github-releases depName=gohugoio/hugo extractVersion=^v(?<version>.*)$
-  HUGO_VERSION: "0.172.2"
+  HUGO_VERSION: "0.172.3"
 
 jobs:
   test:
